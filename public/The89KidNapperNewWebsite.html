@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The 89 Kidnapper — Chapter 1 | Official Site</title>
+    <meta name="description" content="Investigate a chilling 1989 missing persons case in The 89 Kidnapper — Chapter 1, an Unreal Engine 5 first-person detective horror-puzzle game by The Beginners Of The Hell." />
+    <meta property="og:title" content="The 89 Kidnapper — Chapter 1 | Official Site" />
+    <meta property="og:description" content="Investigate a chilling missing persons case in The 89 Kidnapper, an Unreal Engine 5 first-person psychological horror survival game by The Beginners Of The Hell." />
+    <link rel="icon" type="image/png" href="The_89_Kid_Napper.png" />
+
+    <!-- Typography: Condensed Headers (Oswald), Clean UI (Inter), Typewriter/Terminal (Courier Prime & JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data Preserved -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "The 89 Kidnapper — Chapter 1",
+      "alternateName": "لعبة خاطف عام 89",
+      "genre": ["Psychological Horror", "Detective Puzzle", "Survival Horror"],
+      "gamePlatform": "PC (Epic Games Store)",
+      "author": {
+        "@type": "Organization",
+        "name": "The Beginners Of The Hell"
+      },
+      "inLanguage": ["en", "ar"]
+    }
+    </script>
+
+    <!-- Cloudflare Turnstile Preserved -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+    <style>
+        :root {
+            /* Core Theme Palette */
+            --bg-obsidian: #0a0a0c;
+            --bg-panel: #111115;
+            --bg-elevated: #17171d;
+            --manila-cream: #e2d8c3;
+            --manila-dark: #cfc2a6;
+            --ink-dark: #181614;
+            --ink-muted: #4a4339;
+            --crimson: #b91c1c;
+            --crimson-bright: #dc2626;
+            --crimson-glow: rgba(185, 28, 28, 0.45);
+            --amber: #d97706;
+            --amber-bright: #f59e0b;
+            --text-primary: #eceae4;
+            --text-secondary: #a1a1aa;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-crimson: rgba(185, 28, 28, 0.45);
+
+            /* Typography */
+            --font-display: "Oswald", sans-serif;
+            --font-sans: "Inter", sans-serif;
+            --font-typewriter: "Courier Prime", monospace;
+            --font-mono: "JetBrains Mono", monospace;
+
+            /* Layout */
+            --nav-height: 72px;
+            --max-width: 1120px;
+        }
+
+        /* --- RESET & BASE --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 24px);
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* --- ATMOSPHERIC OVERLAYS (Non-intrusive Film Grain & CRT Scanlines) --- */
+        .crt-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(255, 255, 255, 0) 0px,
+                    rgba(255, 255, 255, 0) 2px,
+                    rgba(0, 0, 0, 0.14) 3px,
+                    rgba(0, 0, 0, 0.14) 4px
+                );
+            opacity: 0.35;
+        }
+
+        .film-grain {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 8999;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation: grainShift 8s steps(10) infinite;
+        }
+
+        @keyframes grainShift {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-3%, 2%); }
+            40% { transform: translate(2%, -3%); }
+            60% { transform: translate(-2%, -1%); }
+            80% { transform: translate(3%, 3%); }
+        }
+
+        /* --- TOP SCROLL PROGRESS BAR --- */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--crimson), var(--amber-bright));
+            box-shadow: 0 0 12px var(--crimson-glow);
+            z-index: 9999;
+            pointer-events: none;
+            transition: width 0.08s linear;
+        }
+
+        #scroll-progress.warning-pulse {
+            background: var(--crimson-bright);
+            box-shadow: 0 0 18px var(--crimson-bright);
+        }
+
+        /* --- NAVIGATION --- */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .nav-rec-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--crimson-bright);
+            box-shadow: 0 0 8px var(--crimson-bright);
+            animation: blink 1.6s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.25; }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--crimson-bright);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 7px 14px;
+            border: 1px solid var(--crimson);
+            background: rgba(185, 28, 28, 0.15);
+            color: #fff !important;
+            border-radius: 2px;
+        }
+
+        .nav-cta:hover {
+            background: var(--crimson);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-subtle);
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 4px 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .burger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .burger.is-open span:nth-child(2) { opacity: 0; }
+        .burger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--crimson);
+            border-color: var(--crimson-bright);
+            color: #ffffff;
+            box-shadow: 0 0 24px rgba(185, 28, 28, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--crimson-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 32px rgba(220, 38, 38, 0.55);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.24);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--amber);
+            color: var(--amber-bright);
+            background: rgba(217, 119, 6, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(var(--nav-height) + 40px) 24px 60px;
+            overflow: hidden;
+            background-color: var(--bg-obsidian);
+        }
+
+        /* Darkroom / Cold Fluorescent & Background Photo Layer */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -5%;
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(185, 28, 28, 0.18), transparent 55%),
+                radial-gradient(circle at 20% 80%, rgba(217, 119, 6, 0.09), transparent 45%),
+                linear-gradient(to bottom, rgba(10, 10, 12, 0.72), rgba(10, 10, 12, 0.96)),
+                url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            filter: contrast(1.08) saturate(0.75);
+            animation: subtleBreathe 18s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        /* Vignette */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 35%, #050507 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes subtleBreathe {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.04) translateY(-1%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            text-align: center;
+        }
+
+        .hero-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            margin-bottom: 24px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--amber-bright);
+            background: rgba(217, 119, 6, 0.08);
+            border: 1px solid rgba(217, 119, 6, 0.35);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2.8rem, 8vw, 5.75rem);
+            line-height: 0.98;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #f4f1ea;
+            text-shadow: 0 8px 36px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-chapter {
+            display: block;
+            margin-top: 12px;
+            font-size: clamp(1.1rem, 2.8vw, 1.7rem);
+            letter-spacing: 0.32em;
+            color: var(--crimson-bright);
+            text-shadow: 0 0 22px rgba(185, 28, 28, 0.65);
+        }
+
+        .hero-tagline {
+            max-width: 620px;
+            margin: 24px auto 36px;
+            font-family: var(--font-typewriter);
+            font-size: clamp(1rem, 2.2vw, 1.18rem);
+            color: #c8c4bc;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .hero-meta {
+            margin-top: 44px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px 28px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .hero-meta span strong {
+            color: var(--text-primary);
+        }
+
+        /* --- SHARED SECTION LAYOUT & REVEAL --- */
+        .section {
+            position: relative;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 96px 24px;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+
+        .section.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            margin-bottom: 42px;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--amber-bright);
+            margin-bottom: 10px;
+        }
+
+        .section-kicker::before {
+            content: "//";
+            color: var(--crimson-bright);
+            font-weight: 700;
+        }
+
+        .section-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #f4f1ea;
+        }
+
+        .section-subtitle {
+            margin: 10px 0 0;
+            max-width: 650px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* --- INTERACTIVE REDACTED CLASSIFIED BARS --- */
+        .redacted {
+            position: relative;
+            display: inline-block;
+            background: #141210;
+            color: #141210;
+            padding: 0 6px;
+            border-radius: 2px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            border-bottom: 1px dashed var(--crimson);
+        }
+
+        .redacted::after {
+            content: "REDACTED";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.35);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .redacted:hover,
+        .redacted:focus-visible,
+        .redacted.revealed {
+            background: rgba(185, 28, 28, 0.14);
+            color: var(--crimson);
+            font-weight: 700;
+            outline: none;
+        }
+
+        .redacted:hover::after,
+        .redacted:focus-visible::after,
+        .redacted.revealed::after {
+            opacity: 0;
+        }
+
+        /* Dark-theme variant for redacted bars outside Manila folder */
+        .redacted--dark {
+            background: #000000;
+            color: #000000;
+        }
+
+        .redacted--dark:hover,
+        .redacted--dark.revealed {
+            color: #fca5a5;
+            background: rgba(185, 28, 28, 0.25);
+        }
+
+        /* --- SECTION 2: THE CASE FILE (AGED MANILA DOSSIER) --- */
+        .dossier-wrapper {
+            position: relative;
+        }
+
+        .dossier-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-left: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dossier-tab {
+            appearance: none;
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            border-bottom: none;
+            background: #9f927a;
+            color: #2b261f;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 12px 20px 10px;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            transform: translateY(3px);
+        }
+
+        .dossier-tab:hover {
+            background: #c7b89c;
+        }
+
+        .dossier-tab[aria-selected="true"] {
+            background: var(--manila-cream);
+            color: var(--ink-dark);
+            transform: translateY(0);
+            box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .dossier-folder {
+            position: relative;
+            background:
+                linear-gradient(155deg, rgba(255, 255, 255, 0.18), transparent 45%),
+                linear-gradient(to bottom, var(--manila-cream), var(--manila-dark));
+            color: var(--ink-dark);
+            padding: 38px 42px;
+            border-radius: 4px;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.75),
+                inset 0 0 40px rgba(92, 74, 48, 0.18);
+            border: 1px solid rgba(82, 68, 45, 0.4);
+        }
+
+        .dossier-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 18px;
+            margin-bottom: 26px;
+            border-bottom: 2px solid rgba(24, 22, 20, 0.2);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .classified-stamp {
+            padding: 4px 12px;
+            border: 2px solid var(--crimson);
+            color: var(--crimson);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transform: rotate(-3deg);
+            opacity: 0.9;
+        }
+
+        .dossier-panel {
+            display: none;
+            animation: fadeInTab 0.3s ease;
+        }
+
+        .dossier-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dossier-panel h3 {
+            margin: 0 0 14px;
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-dark);
+        }
+
+        .dossier-panel p {
+            font-family: var(--font-typewriter);
+            font-size: 1.02rem;
+            line-height: 1.75;
+            color: #231f1b;
+            margin: 0 0 16px;
+        }
+
+        .dossier-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(24, 22, 20, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .dossier-meta-item span {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .dossier-meta-item strong {
+            color: var(--ink-dark);
+        }
+
+        .redacted-hint {
+            margin-top: 14px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+        }
+
+        /* --- SECTION 3: GAMEPLAY PILLARS (FLASHLIGHT SPOTLIGHT CARDS) --- */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .pillar-card {
+            --mx: 50%;
+            --my: 50%;
+            position: relative;
+            padding: 32px 26px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Flashlight / Cold Fluorescent Cursor Effect */
+        .pillar-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                320px circle at var(--mx) var(--my),
+                rgba(217, 119, 6, 0.16),
+                rgba(185, 28, 28, 0.06) 40%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .pillar-card:hover::before {
+            opacity: 1;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--border-crimson);
+            transform: translateY(-4px);
+        }
+
+        .pillar-index {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            color: var(--amber-bright);
+        }
+
+        .pillar-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border-crimson);
+            background: rgba(185, 28, 28, 0.1);
+            color: var(--crimson-bright);
+        }
+
+        .pillar-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .pillar-card h3 {
+            margin: 0 0 12px;
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #f4f1ea;
+        }
+
+        .pillar-card p {
+            margin: 0 0 18px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .pillar-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        /* --- SECTION 4: EVIDENCE LOCKER (CCTV TRAILER & POLAROID BOARD) --- */
+        .cctv-bezel {
+            background: #141418;
+            border: 2px solid #27272e;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+            margin-bottom: 52px;
+        }
+
+        .cctv-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 0 4px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            color: var(--amber-bright);
+        }
+
+        .cctv-screen {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #050507;
+            border: 1px solid #2e2e36;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cctv-screen iframe,
+        .cctv-screen video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        .cctv-hud {
+            position: absolute;
+            inset: 16px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 3;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.75);
+            text-shadow: 0 1px 4px #000;
+        }
+
+        .cctv-hud-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cctv-fallback {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at center, rgba(185, 28, 28, 0.12), transparent 65%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.02) 0px,
+                    rgba(255, 255, 255, 0.02) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+
+        .cctv-fallback-title {
+            font-family: var(--font-mono);
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--amber-bright);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .cctv-fallback p {
+            margin: 0;
+            max-width: 460px;
+            font-family: var(--font-typewriter);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Evidence Polaroid Corkboard */
+        .evidence-board-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin: 0 0 22px;
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 28px;
+        }
+
+        .polaroid {
+            position: relative;
+            background: #e9e4d9;
+            color: #1c1917;
+            padding: 12px 12px 22px;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+        .polaroid:nth-child(even) { transform: rotate(1.4deg); }
+
+        .polaroid:hover,
+        .polaroid:focus-visible {
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 0 2px var(--crimson);
+            outline: none;
+            z-index: 4;
+        }
+
+        /* Red Thumbtack Pin */
+        .polaroid::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ef4444, #7f1d1d);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        .polaroid-frame {
+            aspect-ratio: 4 / 3;
+            background: #141418;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.06) sepia(0.14);
+            transition: transform 0.4s ease;
+        }
+
+        .polaroid:hover .polaroid-frame img {
+            transform: scale(1.06);
+        }
+
+        .polaroid-caption {
+            margin-top: 12px;
+            font-family: var(--font-typewriter);
+            font-size: 0.88rem;
+            line-height: 1.35;
+            color: #26221e;
+        }
+
+        .polaroid-id {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            color: var(--crimson);
+            margin-bottom: 4px;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: rgba(6, 6, 8, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 24px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-dialog {
+            position: relative;
+            max-width: 880px;
+            width: 100%;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-crimson);
+            padding: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid var(--border-subtle);
+            color: #fff;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .lightbox-close:hover {
+            border-color: var(--crimson-bright);
+            color: var(--crimson-bright);
+        }
+
+        .lightbox-media {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            background: #050507;
+        }
+
+        .lightbox-meta {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--font-typewriter);
+            color: var(--text-primary);
+        }
+
+        .lightbox-meta span {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--amber-bright);
+        }
+
+        /* --- SECTION 5: SYSTEM REQUIREMENTS & LANGUAGES --- */
+        .terminal-box {
+            background: #07080a;
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(217, 119, 6, 0.04);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: rgba(217, 119, 6, 0.08);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--amber-bright);
+        }
+
+        .specs-table-wrap {
+            overflow-x: auto;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .specs-table th {
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--amber-bright);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .specs-table td:first-child {
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            width: 22%;
+        }
+
+        .specs-table td:not(:first-child) {
+            color: var(--text-primary);
+        }
+
+        .language-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 24px;
+            padding: 20px 24px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--amber);
+        }
+
+        .language-bar-label {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .language-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .lang-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            background: rgba(217, 119, 6, 0.1);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            color: #fde68a;
+        }
+
+        /* --- SECTION 6: THE STUDIO ("THE BEGINNERS OF THE HELL") --- */
+        .studio-intro {
+            max-width: 720px;
+            padding: 24px 28px;
+            background: var(--bg-panel);
+            border-left: 3px solid var(--crimson);
+            margin-bottom: 34px;
+            font-family: var(--font-typewriter);
+            color: #d4d1ca;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .team-card {
+            padding: 24px 22px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .team-card:hover {
+            border-color: var(--border-crimson);
+            transform: translateY(-3px);
+        }
+
+        .team-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--amber-bright);
+            margin-bottom: 8px;
+        }
+
+        .team-card h3 {
+            margin: 0 0 6px;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .team-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- SECTION 7: LAUNCH DISPATCH SIGNUP & FOOTER --- */
+        .dispatch-box {
+            position: relative;
+            padding: 44px 36px;
+            background:
+                linear-gradient(135deg, rgba(185, 28, 28, 0.12), rgba(17, 17, 21, 0.96) 55%);
+            border: 1px solid var(--border-crimson);
+            text-align: center;
+        }
+
+        .dispatch-code {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--amber-bright);
+            margin-bottom: 10px;
+        }
+
+        .dispatch-box h2 {
+            margin: 0 0 12px;
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .dispatch-box p {
+            max-width: 560px;
+            margin: 0 auto 28px;
+            color: var(--text-secondary);
+            font-family: var(--font-typewriter);
+        }
+
+        .email-form {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .email-form input[type="email"] {
+            flex: 1 1 260px;
+            min-height: 50px;
+            padding: 12px 16px;
+            background: #09090b;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .email-form input[type="email"]:focus {
+            border-color: var(--amber);
+        }
+
+        #turnstile-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .store-alt-link {
+            margin-top: 22px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .store-alt-link a {
+            color: var(--amber-bright);
+            text-underline-offset: 4px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #060608;
+            padding: 44px 24px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .social-link svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        .social-link:hover {
+            border-color: var(--crimson-bright);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-copy {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.08em;
+        }
+
+        /* --- COOKIE BANNER & BACK TO TOP --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            max-width: 420px;
+            background: rgba(14, 14, 18, 0.96);
+            border: 1px solid var(--border-crimson);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            z-index: 900;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 44px;
+            height: 44px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(17, 17, 21, 0.92);
+            border: 1px solid var(--border-crimson);
+            color: var(--crimson-bright);
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 900;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        #back-to-top:hover {
+            background: var(--crimson);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                right: 0;
+                left: 0;
+                flex-direction: column;
+                background: rgba(10, 10, 12, 0.98);
+                border-bottom: 1px solid var(--border-crimson);
+                padding: 28px 24px;
+                gap: 20px;
+                transform: translateY(-120%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+
+            .nav-links.nav-active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .section {
+                padding: 72px 18px;
+            }
+
+            .dossier-folder {
+                padding: 24px 20px;
+            }
+
+            .dispatch-box {
+                padding: 32px 20px;
+            }
+
+            #cookie-banner {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                max-width: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Non-intrusive Analogue Atmosphere -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Primary Navigation">
+        <div class="nav-inner">
+            <a href="#top" class="nav-brand">
+                <span class="nav-rec-dot" aria-hidden="true"></span>
+                <span>CASE FILE #89-1989</span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#case-file">Case File</a>
+                <a href="#mechanics">Mechanics</a>
+                <a href="#evidence">Evidence</a>
+                <a href="#specs">Specs</a>
+                <a href="#studio">Studio</a>
+                <a href="#wishlist" class="nav-cta">Launch Alert</a>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header id="top" class="hero">
+        <div class="hero-content">
+            <div class="hero-stamp">
+                <span>CLASSIFIED PRECINCT ARCHIVE</span>
+                <span>•</span>
+                <span>UNREAL ENGINE 5</span>
+            </div>
+
+            <h1 class="hero-title">
+                The 89 Kidnapper
+                <span class="hero-chapter">Chapter 1</span>
+            </h1>
+
+            <p class="hero-tagline">
+                Nowhere is safe. Investigate the 1989 disappearances, decode what remains in the dark, and survive the silence.
+            </p>
+
+            <div class="hero-actions">
+                <!-- [CONFIG] Replace href with your live Epic Games Store URL when available -->
+                <a
+                    href="#wishlist"
+                    id="hero-epic-cta"
+                    class="btn btn-primary"
+                    data-epic-url="https://store.epicgames.com/"
+                >
+                    Wishlist on Epic Games Store
+                </a>
+                <a href="#case-file" class="btn btn-secondary">
+                    Inspect Case File
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span>Developer: <strong>The Beginners Of The Hell</strong></span>
+                <span>Platform: <strong>PC (Epic Games Store)</strong></span>
+                <span>Languages: <strong>EN / AR</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. THE CASE FILE (LORE & STORY) -->
+        <section id="case-file" class="section" aria-labelledby="case-file-heading">
+            <div class="section-header">
+                <div class="section-kicker">Precinct Dossier — Year 1989</div>
+                <h2 id="case-file-heading" class="section-title">The Case File</h2>
+                <p class="section-subtitle">
+                    Review recovered detective transcripts below. Hover or click redacted bars to declassify restricted evidence.
+                </p>
+            </div>
+
+            <!-- [EDIT LORE & STORY DETAILS INSIDE THE THREE TAB PANELS BELOW] -->
+            <div class="dossier-wrapper">
+                <div class="dossier-tabs" role="tablist" aria-label="Case File Folders">
+                    <button class="dossier-tab" role="tab" id="tab-incident" aria-selected="true" aria-controls="panel-incident">
+                        01 // Incident Report
+                    </button>
+                    <button class="dossier-tab" role="tab" id="tab-disappearances" aria-selected="false" aria-controls="panel-disappearances">
+                        02 // The Disappearances
+                    </button>
+                    <button class="dossier-tab" role="tab" id="tab-room89" aria-selected="false" aria-controls="panel-room89">
+                        03 // Room 89
+                    </button>
+                </div>
+
+                <div class="dossier-folder">
+                    <div class="dossier-top-bar">
+                        <span>REF: TBOTH-1989-CH01 // EYES ONLY</span>
+                        <span class="classified-stamp">CLASSIFIED // 1989</span>
+                    </div>
+
+                    <!-- TAB 1: Incident Report -->
+                    <div class="dossier-panel active" id="panel-incident" role="tabpanel" aria-labelledby="tab-incident">
+                        <h3>File 01 — Initial Investigation</h3>
+                        <p>
+                            You are a seasoned detective trapped inside a waking nightmare. What began in late autumn 1989 as a routine
+                            <button type="button" class="redacted" aria-label="Reveal classified text">missing persons</button>
+                            call dragged you behind locked doors where logic fractures and every corridor listens.
+                        </p>
+                        <p>
+                            Powered by <button type="button" class="redacted" aria-label="Reveal classified text">Unreal Engine 5</button>,
+                            every flickering fluorescent tube and shadowed hallway hides fragments of the truth. Observe carefully, piece together analogue clues, and remember: staying quiet is the only way out.
+                        </p>
+                        <div class="dossier-meta-grid">
+                            <div class="dossier-meta-item">
+                                <span>Lead Investigator</span>
+                                <strong>Detective [NAME WITHHELD]</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Case Status</span>
+                                <strong>ACTIVE — CONTAINMENT LOST</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Primary Threat</span>
+                                <strong>The 89 Kidnapper</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: The Disappearances -->
+                    <div class="dossier-panel" id="panel-disappearances" role="tabpanel" aria-labelledby="tab-disappearances" hidden>
+                        <h3>File 02 — Pattern of the Missing</h3>
+                        <p>
+                            Between October and December of 1989, multiple residents vanished without signs of forced entry. The only common link discovered at each scene was a hand-numbered key tag and an unmarked
+                            <button type="button" class="redacted" aria-label="Reveal classified text">cassette tape</button>
+                            left spinning on empty floorboards.
+                        </p>
+                        <p>
+                            Witnesses reported faint footsteps echoing from sealed upper floors long after the buildings were condemned. Forensic teams recovered partial polaroids pointing toward
+                            <button type="button" class="redacted" aria-label="Reveal classified text">a basement complex</button>
+                            omitted from city blueprints.
+                        </p>
+                        <div class="dossier-meta-grid">
+                            <div class="dossier-meta-item">
+                                <span>Recovered Evidence</span>
+                                <strong>Tape Reels / Polaroids / Keys</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Timeframe</span>
+                                <strong>Oct – Dec 1989</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Precinct Directive</span>
+                                <strong>Do Not Investigate Alone</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: Room 89 -->
+                    <div class="dossier-panel" id="panel-room89" role="tabpanel" aria-labelledby="tab-room89" hidden>
+                        <h3>File 03 — Behind Door #89</h3>
+                        <p>
+                            Every clue converges on a single numbered threshold: Room 89. Prior officers sent to inspect the wing ceased radio contact at
+                            <button type="button" class="redacted" aria-label="Reveal classified text">02:47 AM</button>,
+                            leaving behind nothing but static and scratched tally marks along the doorframe.
+                        </p>
+                        <p>
+                            Inside, the kidnapper has turned memory into a trap. Solve mechanical locks, inspect case documents under failing light, and outlast whatever patrols the dark—before your name joins
+                            <button type="button" class="redacted" aria-label="Reveal classified text">the 1989 ledger</button>.
+                        </p>
+                        <div class="dossier-meta-grid">
+                            <div class="dossier-meta-item">
+                                <span>Location</span>
+                                <strong>Sub-Level Corridor // Room 89</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Audio Anomaly</span>
+                                <strong>Binaural Whispers Detected</strong>
+                            </div>
+                            <div class="dossier-meta-item">
+                                <span>Survival Advisory</span>
+                                <strong>Kill Your Flashlight When Heard</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="redacted-hint">TIP: Hover or tap blacked-out bars to declassify restricted case notes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GAMEPLAY PILLARS & MECHANICS -->
+        <section id="mechanics" class="section" aria-labelledby="mechanics-heading">
+            <div class="section-header">
+                <div class="section-kicker">Field Manual — Core Systems</div>
+                <h2 id="mechanics-heading" class="section-title">Gameplay Pillars</h2>
+                <p class="section-subtitle">
+                    Built in Unreal Engine 5 for tense, methodical first-person investigation and psychological survival.
+                </p>
+            </div>
+
+            <!-- [EDIT OR ADD GAMEPLAY MECHANICS IN THE 3 CARDS BELOW] -->
+            <div class="pillars-grid">
+                <article class="pillar-card spotlight-card">
+                    <div class="pillar-index">
+                        <span>PILLAR // 01</span>
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></svg>
+                        </div>
+                    </div>
+                    <h3>Investigation &amp; Puzzles</h3>
+                    <p>
+                        Examine physical police records, cross-reference 1989 timestamps, inspect locked rooms, and solve tactile mechanical puzzles to unlock deeper wings of the facility.
+                    </p>
+                    <span class="pillar-tag">FORENSIC DEDUCTION</span>
+                </article>
+
+                <article class="pillar-card spotlight-card">
+                    <div class="pillar-index">
+                        <span>PILLAR // 02</span>
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                        </div>
+                    </div>
+                    <h3>Stealth &amp; Survival</h3>
+                    <p>
+                        You are a detective, not a soldier. Manage your light, duck into tight shadows, hold your breath behind closed doors, and evade a relentless pursuer who hunts by sight and sound.
+                    </p>
+                    <span class="pillar-tag">NO SECOND CHANCES</span>
+                </article>
+
+                <article class="pillar-card spotlight-card">
+                    <div class="pillar-index">
+                        <span>PILLAR // 03</span>
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" /></svg>
+                        </div>
+                    </div>
+                    <h3>3D Spatial Audio (UE5)</h3>
+                    <p>
+                        Hyper-realistic Unreal Engine 5 lighting pairs with directional 3D audio. Hear floorboards creak above you, distant radio static, and footsteps closing in behind your back.
+                    </p>
+                    <span class="pillar-tag">HEADPHONES RECOMMENDED</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. EVIDENCE LOCKER (MEDIA & TEASER TRAILER) -->
+        <section id="evidence" class="section" aria-labelledby="evidence-heading">
+            <div class="section-header">
+                <div class="section-kicker">Evidence Locker — Exhibit A</div>
+                <h2 id="evidence-heading" class="section-title">CCTV &amp; Crime Scene Photos</h2>
+                <p class="section-subtitle">
+                    Recovered surveillance feed and darkroom polaroids logged from the 1989 case archive.
+                </p>
+            </div>
+
+            <!-- CCTV Monitor Container (Auto-populated from TRAILER_URL in script, or shows Signal Fallback) -->
+            <div class="cctv-bezel">
+                <div class="cctv-topbar">
+                    <span>MONITOR // CAM-04 [BASEMENT CORRIDOR]</span>
+                    <span id="cctv-status-text">REC ● 1989-10-14 // 02:47:19</span>
+                </div>
+                <div class="cctv-screen" id="cctv-screen">
+                    <div class="cctv-hud" aria-hidden="true">
+                        <div class="cctv-hud-row">
+                            <span>CH-04 // VHS-SP</span>
+                            <span>● REC</span>
+                        </div>
+                        <div class="cctv-hud-row">
+                            <span>THE 89 KIDNAPPER — TEASER</span>
+                            <span>UE5 CAPTURE</span>
+                        </div>
+                    </div>
+
+                    <!-- Fallback shown when TRAILER_URL is empty -->
+                    <div class="cctv-fallback" id="cctv-fallback">
+                        <div class="cctv-fallback-title">SIGNAL PENDING // TAPE CORRUPTED</div>
+                        <p>
+                            Official Chapter 1 gameplay teaser transmission is awaiting declassification. Join the Launch Alert below to receive the tape the moment it drops.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polaroid Evidence Board -->
+            <!-- [CONFIG] Swap the <img> src attributes below with your real screenshot paths (e.g., "screenshots/shot1.jpg") -->
+            <h3 class="evidence-board-title">Pinned Darkroom Polaroids (Click any photo to inspect)</h3>
+            <div class="polaroid-grid">
+                <button
+                    type="button"
+                    class="polaroid"
+                    data-evidence-id="EXHIBIT #89-A"
+                    data-evidence-caption="Hallway outside Room 89 under failing cold-fluorescent lighting."
+                    data-evidence-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%233b1111'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g1)'/%3E%3Crect x='310' y='130' width='180' height='360' fill='%23121217' stroke='%23451a1a' stroke-width='4'/%3E%3Ctext x='400' y='245' fill='%23b91c1c' font-family='monospace' font-size='44' text-anchor='middle' font-weight='bold'%3E89%3C/text%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 01 — REPLACE IN HTML%3C/text%3E%3C/svg%3E"
+                >
+                    <div class="polaroid-frame">
+                        <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%233b1111'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g1)'/%3E%3Crect x='310' y='130' width='180' height='360' fill='%23121217' stroke='%23451a1a' stroke-width='4'/%3E%3Ctext x='400' y='245' fill='%23b91c1c' font-family='monospace' font-size='44' text-anchor='middle' font-weight='bold'%3E89%3C/text%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 01%3C/text%3E%3C/svg%3E"
+                            alt="Exhibit 89-A: Hallway outside Room 89"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="polaroid-id">EXHIBIT #89-A</span>
+                        Doorway of Room 89 — first entry log.
+                    </div>
+                </button>
+
+                <button
+                    type="button"
+                    class="polaroid"
+                    data-evidence-id="EXHIBIT #89-B"
+                    data-evidence-caption="Recovered detective desk covered in coded notes and an analogue cassette deck."
+                    data-evidence-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='g2' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%2342290a'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g2)'/%3E%3Crect x='170' y='190' width='460' height='220' rx='8' fill='%23171512' stroke='%23d97706' stroke-width='2' stroke-opacity='0.5'/%3E%3Ccircle cx='310' cy='300' r='44' fill='none' stroke='%23d97706' stroke-width='3'/%3E%3Ccircle cx='490' cy='300' r='44' fill='none' stroke='%23d97706' stroke-width='3'/%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 02 — REPLACE IN HTML%3C/text%3E%3C/svg%3E"
+                >
+                    <div class="polaroid-frame">
+                        <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3CradialGradient id='g2' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%2342290a'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g2)'/%3E%3Crect x='170' y='190' width='460' height='220' rx='8' fill='%23171512' stroke='%23d97706' stroke-width='2' stroke-opacity='0.5'/%3E%3Ccircle cx='310' cy='300' r='44' fill='none' stroke='%23d97706' stroke-width='3'/%3E%3Ccircle cx='490' cy='300' r='44' fill='none' stroke='%23d97706' stroke-width='3'/%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 02%3C/text%3E%3C/svg%3E"
+                            alt="Exhibit 89-B: Cassette deck and detective notes"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="polaroid-id">EXHIBIT #89-B</span>
+                        Unmarked 1989 cassette recording found on site.
+                    </div>
+                </button>
+
+                <button
+                    type="button"
+                    class="polaroid"
+                    data-evidence-id="EXHIBIT #89-C"
+                    data-evidence-caption="Sub-level generator room — stay silent when the lights cut out."
+                    data-evidence-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23090a0d'/%3E%3Cpath d='M0 440 L800 440' stroke='%2327272a' stroke-width='2'/%3E%3Crect x='250' y='150' width='300' height='290' fill='%23111318' stroke='%233f3f46' stroke-width='2'/%3E%3Ccircle cx='400' cy='270' r='16' fill='%23dc2626'/%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 03 — REPLACE IN HTML%3C/text%3E%3C/svg%3E"
+                >
+                    <div class="polaroid-frame">
+                        <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23090a0d'/%3E%3Cpath d='M0 440 L800 440' stroke='%2327272a' stroke-width='2'/%3E%3Crect x='250' y='150' width='300' height='290' fill='%23111318' stroke='%233f3f46' stroke-width='2'/%3E%3Ccircle cx='400' cy='270' r='16' fill='%23dc2626'/%3E%3Ctext x='400' y='545' fill='%23a1a1aa' font-family='monospace' font-size='18' text-anchor='middle'%3ESCREENSHOT SLOT 03%3C/text%3E%3C/svg%3E"
+                            alt="Exhibit 89-C: Sub-level breaker room"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="polaroid-id">EXHIBIT #89-C</span>
+                        Sub-level breaker bay — power failure log.
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. SYSTEM REQUIREMENTS & LANGUAGES -->
+        <section id="specs" class="section" aria-labelledby="specs-heading">
+            <div class="section-header">
+                <div class="section-kicker">Hardware Diagnostics — UE5 Build</div>
+                <h2 id="specs-heading" class="section-title">System Requirements</h2>
+                <p class="section-subtitle">
+                    Preliminary PC targets for The 89 Kidnapper — Chapter 1. Final specifications will be locked prior to Epic Games Store launch.
+                </p>
+            </div>
+
+            <!-- [UPDATE PC SPECS IN THE TABLE BELOW] -->
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>C:\PRECINCT_89\DIAGNOSTICS.EXE</span>
+                    <span>STATUS: TARGET SPECS (SUBJECT TO OPTIMIZATION)</span>
+                </div>
+                <div class="specs-table-wrap">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Minimum</th>
+                                <th>Recommended</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OS</td>
+                                <td>Windows 10 / 11 (64-bit)</td>
+                                <td>Windows 10 / 11 (64-bit)</td>
+                            </tr>
+                            <tr>
+                                <td>Processor</td>
+                                <td>To be determined (Quad-Core 64-bit)</td>
+                                <td>To be determined (6-Core / 8-Core)</td>
+                            </tr>
+                            <tr>
+                                <td>Memory</td>
+                                <td>To be determined</td>
+                                <td>To be determined</td>
+                            </tr>
+                            <tr>
+                                <td>Graphics</td>
+                                <td>To be determined (DirectX 12 GPU)</td>
+                                <td>To be determined (RTX / DX12 Shader Model 6)</td>
+                            </tr>
+                            <tr>
+                                <td>DirectX</td>
+                                <td>Version 12</td>
+                                <td>Version 12</td>
+                            </tr>
+                            <tr>
+                                <td>Storage</td>
+                                <td>To be determined (SSD Recommended)</td>
+                                <td>To be determined (NVMe SSD)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="language-bar">
+                <span class="language-bar-label">Supported Languages (Interface &amp; Subtitles)</span>
+                <div class="language-badges">
+                    <span class="lang-badge">EN — Full English Support</span>
+                    <span class="lang-badge" dir="rtl" lang="ar">العربية — دعم كامل للغة العربية</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. THE STUDIO ("THE BEGINNERS OF THE HELL") -->
+        <section id="studio" class="section" aria-labelledby="studio-heading">
+            <div class="section-header">
+                <div class="section-kicker">Development Collective</div>
+                <h2 id="studio-heading" class="section-title">The Beginners Of The Hell</h2>
+            </div>
+
+            <div class="studio-intro">
+                "The Beginners Of The Hell" is an independent development collective founded in 2025, dedicated to crafting atmospheric, story-driven psychological horror experiences for players aged 12 and up.
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <span class="team-badge">Founder &amp; CEO</span>
+                    <h3>Ali El-Khamisy</h3>
+                    <p>Lead Developer &amp; Programming</p>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-badge">Co-Founder</span>
+                    <h3>ALI BALAT</h3>
+                    <p>Core Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-badge">Development</span>
+                    <h3>Yasin Abotouk</h3>
+                    <p>Game Developer</p>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-badge">Collective</span>
+                    <h3>Yousef Donia</h3>
+                    <p>Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-badge">Collective</span>
+                    <h3>Abdelrahman Swedy</h3>
+                    <p>Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-badge">Collective</span>
+                    <h3>Ali Younes</h3>
+                    <p>Team Member</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. LAUNCH ALERT SIGNUP -->
+        <section id="wishlist" class="section" aria-labelledby="wishlist-heading">
+            <div class="dispatch-box">
+                <span class="dispatch-code">PRIORITY DISPATCH // EPIC GAMES STORE</span>
+                <h2 id="wishlist-heading">Receive the Launch Alert</h2>
+                <p>
+                    Join the investigation. Enter your email to receive a classified dispatch the moment Chapter 1 goes live on the Epic Games Store.
+                </p>
+
+                <!-- Existing Formspree Logic Preserved -->
+                <form
+                    class="email-form"
+                    action="https://formspree.io/f/mwvrdkob"
+                    method="POST"
+                >
+                    <div class="form-row">
+                        <label for="dispatch-email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
+                        <input
+                            id="dispatch-email"
+                            type="email"
+                            name="email"
+                            placeholder="detective@domain.com"
+                            required
+                        />
+                        <button type="submit" class="btn btn-primary">Notify Me</button>
+                    </div>
+
+                    <!-- Cloudflare Turnstile Container Preserved -->
+                    <div id="turnstile-container"></div>
+                </form>
+
+                <p class="store-alt-link">
+                    Launching on PC via
+                    <!-- [CONFIG] Replace href with your live Epic Games Store URL -->
+                    <a href="https://store.epicgames.com/" target="_blank" rel="noopener noreferrer">Epic Games Store</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links" aria-label="Community &amp; Social Media Links">
+            <a
+                href="https://www.youtube.com/@TheBeginnersOfTheHellOfficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="YouTube"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+                <span>YouTube</span>
+            </a>
+
+            <a
+                href="https://web.facebook.com/The89KidNapper"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Facebook"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3h-3.1v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z" />
+                </svg>
+                <span>Facebook</span>
+            </a>
+
+            <!-- [CONFIG] Replace href with your official Discord Invite Link -->
+            <a
+                href="https://discord.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Discord Community"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a14 14 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A14 14 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9-.2 13.5.2 18a20 20 0 0 0 6 3 15 15 0 0 0 1.3-2.1 12.9 12.9 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.9 12.9 0 0 1-2 .9A15 15 0 0 0 17.8 21a20 20 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z" />
+                </svg>
+                <span>Discord</span>
+            </a>
+        </div>
+
+        <p class="footer-copy">
+            &copy; 2026 The Beginners Of The Hell. All Rights Reserved. Rated 12+.
+        </p>
+    </footer>
+
+    <!-- Lightbox Modal for Polaroids -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-id">
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Evidence Viewer">&times;</button>
+            <img src="" alt="" class="lightbox-media" id="lightbox-img" />
+            <div class="lightbox-meta">
+                <div id="lightbox-caption"></div>
+                <span id="lightbox-id"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back To Top -->
+    <button type="button" id="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <!-- Cookie Banner Preserved -->
+    <div id="cookie-banner" role="region" aria-label="Cookie notice">
+        <div>
+            <strong style="color: var(--amber-bright)">LOG ENTRY:</strong> We use essential storage to track your session.
+        </div>
+        <button type="button" onclick="acceptCookies()" class="btn btn-primary" style="padding: 7px 14px; font-size: 0.8rem;">
+            Accept
+        </button>
+    </div>
+
+    <script>
+        /* =====================================================================
+           [CONFIG] EASY MEDIA & STORE CONFIGURATION
+           Swap your Trailer URL (YouTube link or .mp4 path) and Epic Store link here.
+           ===================================================================== */
+        const SITE_CONFIG = {
+            // Paste a YouTube URL (e.g. "https://www.youtube.com/watch?v=VIDEO_ID")
+            // OR an MP4 path (e.g. "trailer.mp4"). Leave "" for the 1989 CCTV fallback.
+            TRAILER_URL: "",
+
+            // Paste your live Epic Games Store URL when your store page goes live.
+            // While empty, clicking the Hero Wishlist button scrolls smoothly to the Notify form.
+            EPIC_GAMES_URL: ""
+        };
+
+        // --- HERO EPIC CTA HANDLER ---
+        (function setupEpicCta() {
+            const heroCta = document.getElementById("hero-epic-cta");
+            if (heroCta && SITE_CONFIG.EPIC_GAMES_URL) {
+                heroCta.href = SITE_CONFIG.EPIC_GAMES_URL;
+                heroCta.target = "_blank";
+                heroCta.rel = "noopener noreferrer";
+            }
+        })();
+
+        // --- CCTV TRAILER EMBED LOADER ---
+        (function setupCctvTrailer() {
+            const url = (SITE_CONFIG.TRAILER_URL || "").trim();
+            if (!url) return;
+
+            const screen = document.getElementById("cctv-screen");
+            const fallback = document.getElementById("cctv-fallback");
+            const statusText = document.getElementById("cctv-status-text");
+            if (!screen) return;
+
+            let element = null;
+
+            // Detect YouTube URL
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch) {
+                element = document.createElement("iframe");
+                element.src = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`;
+                element.title = "The 89 Kidnapper — Chapter 1 Teaser Trailer";
+                element.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                element.allowFullscreen = true;
+            } else {
+                // Treat as direct MP4 / WebM video file
+                element = document.createElement("video");
+                element.src = url;
+                element.controls = true;
+                element.playsInline = true;
+                element.preload = "metadata";
+            }
+
+            if (fallback) fallback.style.display = "none";
+            if (statusText) statusText.textContent = "REC ● TAPE LOADED // FEED ACTIVE";
+            screen.appendChild(element);
+        })();
+
+        // --- MOBILE NAVIGATION ---
+        const burger = document.getElementById("burger");
+        const navLinks = document.getElementById("nav-links");
+
+        if (burger && navLinks) {
+            burger.addEventListener("click", () => {
+                const isOpen = navLinks.classList.toggle("nav-active");
+                burger.classList.toggle("is-open", isOpen);
+                burger.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            navLinks.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("nav-active");
+                    burger.classList.remove("is-open");
+                    burger.setAttribute("aria-expanded", "false");
+                });
+            });
+        }
+
+        // --- CASE FILE DOSSIER TABS ---
+        const tabs = document.querySelectorAll(".dossier-tab");
+        const panels = document.querySelectorAll(".dossier-panel");
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                const targetId = tab.getAttribute("aria-controls");
+                tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+                tab.setAttribute("aria-selected", "true");
+
+                panels.forEach((panel) => {
+                    const isMatch = panel.id === targetId;
+                    panel.classList.toggle("active", isMatch);
+                    panel.hidden = !isMatch;
+                });
+            });
+        });
+
+        // --- INTERACTIVE REDACTED BARS ---
+        document.querySelectorAll(".redacted").forEach((bar) => {
+            bar.addEventListener("click", () => {
+                bar.classList.toggle("revealed");
+            });
+        });
+
+        // --- FLASHLIGHT SPOTLIGHT TRACKING ON GAMEPLAY CARDS ---
+        document.querySelectorAll(".spotlight-card").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // --- POLAROID EVIDENCE LIGHTBOX ---
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+        const lightboxId = document.getElementById("lightbox-id");
+        const lightboxClose = document.getElementById("lightbox-close");
+
+        function closeLightbox() {
+            if (!lightbox) return;
+            lightbox.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll(".polaroid").forEach((item) => {
+            item.addEventListener("click", () => {
+                if (!lightbox) return;
+                lightboxImg.src = item.dataset.evidenceImg || "";
+                lightboxImg.alt = item.dataset.evidenceCaption || "Case Evidence Photo";
+                lightboxCaption.textContent = item.dataset.evidenceCaption || "";
+                lightboxId.textContent = item.dataset.evidenceId || "";
+                lightbox.classList.add("open");
+                document.body.style.overflow = "hidden";
+                lightboxClose.focus();
+            });
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+        if (lightbox) {
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) {
+                closeLightbox();
+            }
+        });
+
+        // --- SCROLL REVEAL, PROGRESS BAR & BACK TO TOP ---
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("reveal");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+        document.querySelectorAll(".section").forEach((sec) => revealObserver.observe(sec));
+
+        const scrollProgress = document.getElementById("scroll-progress");
+        const backToTopBtn = document.getElementById("back-to-top");
+
+        window.addEventListener("scroll", () => {
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+
+            if (scrollProgress) {
+                scrollProgress.style.width = `${scrolled}%`;
+                scrollProgress.classList.toggle("warning-pulse", scrolled >= 98);
+            }
+            if (backToTopBtn) {
+                backToTopBtn.style.display = window.scrollY > 450 ? "flex" : "none";
+            }
+        }, { passive: true });
+
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
+
+        // --- COOKIE BANNER LOGIC PRESERVED ---
+        function acceptCookies() {
+            const banner = document.getElementById("cookie-banner");
+            if (banner) banner.style.display = "none";
+            localStorage.setItem("cookiesAccepted", "true");
+        }
+        if (localStorage.getItem("cookiesAccepted") === "true") {
+            const banner = document.getElementById("cookie-banner");
+            if (banner) banner.style.display = "none";
+        }
+
+        // --- CLOUDFLARE TURNSTILE LOGIC PRESERVED ---
+        function renderTurnstile() {
+            const container = document.getElementById("turnstile-container");
+            if (window.turnstile && container && container.children.length === 0) {
+                turnstile.render("#turnstile-container", {
+                    sitekey: "0x4AAAAAAEeNuK0HUvtuVdea",
+                    theme: "dark",
+                    callback: function (token) {
+                        onPassedVerification(token);
+                    }
+                });
+            }
+        }
+
+        window.addEventListener("load", renderTurnstile);
+        const turnstileCheckInterval = setInterval(() => {
+            if (window.turnstile) {
+                renderTurnstile();
+                clearInterval(turnstileCheckInterval);
+            }
+        }, 300);
+
+        function onPassedVerification(token) {
+            const shutterLeft = document.getElementById("shutter-left");
+            const shutterRight = document.getElementById("shutter-right");
+            const shutterContent = document.getElementById("shutter-content");
+            const screen = document.getElementById("cf-waiting-screen");
+
+            if (shutterLeft && shutterRight && shutterContent && screen) {
+                setTimeout(() => {
+                    shutterContent.style.opacity = "0";
+                    shutterLeft.style.transform = "translateX(-100%)";
+                    shutterRight.style.transform = "translateX(100%)";
+                    setTimeout(() => {
+                        screen.style.display = "none";
+                    }, 600);
+                }, 700);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the89kidnapper.gamesite.workers.dev/sitemap_5010532.xml

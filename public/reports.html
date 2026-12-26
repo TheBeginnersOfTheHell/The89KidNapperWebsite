@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report a Bug | The 89 Kidnapper</title>
+    <link rel="icon" type="image/png" href="The_89_Kid_Napper.png" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nosifer&family=Oswald:wght@300;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        :root {
+            --accent: #bc0000;
+            --bg-dark: #050505;
+            --glass: rgba(15, 15, 15, 0.85);
+        }
+
+        /* Native cross-page transition (Chrome, Brave, Edge) */
+        @view-transition {
+            navigation: auto;
+        }
+
+        ::view-transition-old(root) {
+            animation: pageFadeOut 0.28s ease-out forwards;
+        }
+
+        ::view-transition-new(root) {
+            animation: pageFadeIn 0.35s ease-in forwards;
+        }
+
+        @keyframes pageFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        html {
+            scroll-padding-top: 110px;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(
+                    rgba(0, 0, 0, 0.85),
+                    rgba(0, 0, 0, 0.95)
+                ),
+                url("background.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            color: #e0e0e0;
+            font-family: "Oswald", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.page-ready {
+            opacity: 1;
+        }
+
+        body.page-exit {
+            opacity: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 0 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70px;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(188, 0, 0, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            position: absolute;
+            right: 25px;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 2px;
+            background-color: white;
+            margin: 6px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 9999;
+            box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px #ff0000;
+            pointer-events: none;
+        }
+
+        .warning-pulse {
+            animation: red-alert 0.6s infinite alternate !important;
+        }
+
+        @keyframes red-alert {
+            0% {
+                box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px #ff0000;
+                background: var(--accent);
+            }
+            100% {
+                box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 80px #ff0000;
+                background: #ff4444;
+            }
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.5; }
+        }
+
+        /* --- PAGE HEADER & SECTION --- */
+        .page-head {
+            padding: 130px 20px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: "Nosifer", cursive;
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(188, 0, 0, 0.6);
+            margin: 0 0 10px;
+            animation: flicker 4s infinite;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin: 0;
+        }
+
+        .section {
+            width: 100%;
+            max-width: 900px;
+            margin: 36px auto 90px;
+            padding: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            box-sizing: border-box;
+        }
+
+        .section.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: clamp(1.4rem, 4vw, 1.9rem);
+            margin: 0 0 24px;
+        }
+
+        .prelaunch-notice {
+            margin-bottom: 24px;
+            padding: 18px 20px;
+            background: rgba(188, 0, 0, 0.16);
+            border: 1px solid var(--accent);
+            border-left: 6px solid #ff2a2a;
+            box-shadow: 0 0 20px rgba(188, 0, 0, 0.25);
+        }
+
+        .prelaunch-notice-title {
+            margin: 0 0 6px;
+            color: #ff4d4d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .prelaunch-notice p {
+            margin: 0;
+            color: #f3f3f3;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        label span {
+            color: var(--accent);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: "Oswald", sans-serif;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(188, 0, 0, 0.35);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .hint {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.35s;
+            cursor: pointer;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: #fff;
+            display: inline-block;
+            font-family: "Oswald", sans-serif;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(188, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(188, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(188, 0, 0, 0); }
+        }
+
+        .status-msg {
+            display: none;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border-left: 4px solid var(--accent);
+            background: rgba(188, 0, 0, 0.14);
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .status-msg.ok {
+            display: block;
+            border-left-color: #22c55e;
+            background: rgba(34, 197, 94, 0.14);
+        }
+
+        .status-msg.err {
+            display: block;
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.18);
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-shadow: 0 0 15px rgba(188, 0, 0, 0.6);
+            line-height: 1;
+            padding: 0;
+        }
+
+        #back-to-top:hover {
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px 20px;
+            text-align: center;
+            color: #555;
+            background: #050505;
+            border-top: 1px solid #1a1a1a;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { justify-content: flex-start; }
+            .burger { display: block; }
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 70px;
+                height: 100vh;
+                background-color: rgba(5, 5, 5, 0.95);
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in;
+                padding-top: 50px;
+                border-top: 1px solid var(--accent);
+            }
+            .nav-links a { font-size: 1.4rem; margin: 15px 0; }
+            .nav-active { transform: translateX(0%); }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            .form-grid { grid-template-columns: 1fr; }
+            .section { margin: 24px 15px 70px; padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <div class="nav-links" id="nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./reports.html" class="active">Report Bug</a>
+        </div>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <header class="page-head">
+        <h1>BUG REPORT</h1>
+        <p class="tagline">Official Issue Submission — The 89 Kidnapper</p>
+    </header>
+
+    <main class="section" id="report-section">
+        <h2>Submit Technical Issue</h2>
+
+        <div class="prelaunch-notice" role="note">
+            <p class="prelaunch-notice-title">Pre-Release Notice</p>
+            <p>
+                Reports submitted before the game releases will <strong>not</strong> receive a response and will be deleted manually. Official bug reports will only be accepted and reviewed once the game launches.
+            </p>
+        </div>
+
+        <div id="status-msg" class="status-msg" role="alert"></div>
+
+        <form id="bug-form">
+            <div class="field">
+                <label for="title">Summary <span>*</span></label>
+                <input id="title" name="title" type="text" required maxlength="120" placeholder="Short description of the bug" />
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="category">Category <span>*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="Gameplay">Gameplay</option>
+                        <option value="Crash / Freeze">Crash / Freeze</option>
+                        <option value="Graphics / Visual">Graphics / Visual</option>
+                        <option value="Audio">Audio</option>
+                        <option value="Controls / Input">Controls / Input</option>
+                        <option value="UI / Menus">UI / Menus</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="severity">Severity <span>*</span></label>
+                    <select id="severity" name="severity" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="platform">Platform <span>*</span></label>
+                    <select id="platform" name="platform" required>
+                        <option value="Windows">Windows</option>
+                        <option value="Controller (PC)">Controller (PC)</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="description">Description <span>*</span></label>
+                <textarea id="description" name="description" required placeholder="Describe what happened and what you expected."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="steps">Steps to Reproduce</label>
+                <textarea id="steps" name="steps" placeholder="1. Open...&#10;2. Select...&#10;3. Observe..."></textarea>
+                <div class="hint">Optional.</div>
+            </div>
+
+            <div class="field">
+                <label for="contact_email">Contact Email</label>
+                <input id="contact_email" name="contact_email" type="email" placeholder="name@example.com" />
+                <div class="hint">Optional, for follow-up only.</div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn pulse">Submit Report</button>
+        </form>
+    </main>
+
+    <button id="back-to-top">&uarr;</button>
+
+    <footer>
+        <p>&copy; The Beginners of Hell, 2026. 12+</p>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script>
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1,
+        });
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        const burger = document.getElementById("burger");
+        const navLinks = document.getElementById("nav-links");
+        burger.addEventListener("click", () => {
+            navLinks.classList.toggle("nav-active");
+            burger.classList.toggle("toggle");
+        });
+
+        const section = document.getElementById("report-section");
+        requestAnimationFrame(() => section.classList.add("reveal"));
+
+        const scrollProgress = document.getElementById("scroll-progress");
+        const backToTop = document.getElementById("back-to-top");
+        window.addEventListener("scroll", () => {
+            const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+            scrollProgress.style.width = pct + "%";
+            scrollProgress.classList.toggle("warning-pulse", pct >= 99);
+            backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+        });
+        backToTop.addEventListener("click", () => lenis.scrollTo(0));
+
+        const form = document.getElementById("bug-form");
+        const btn = document.getElementById("submit-btn");
+        const statusMsg = document.getElementById("status-msg");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.textContent = "Submitting...";
+            statusMsg.className = "status-msg";
+
+            const payload = {
+                title: form.title.value,
+                category: form.category.value,
+                severity: form.severity.value,
+                platform: form.platform.value,
+                description: form.description.value,
+                steps: form.steps.value,
+                contact_email: form.contact_email.value,
+            };
+
+            try {
+                const res = await fetch("/api/reports", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "Failed to submit report.");
+
+                statusMsg.textContent = "Bug report submitted.";
+                statusMsg.className = "status-msg ok";
+                form.reset();
+            } catch (err) {
+                statusMsg.textContent = err.message || "Unable to submit report.";
+                statusMsg.className = "status-msg err";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Submit Report";
+            }
+        });
+
+        // Fade in when the page loads
+        window.addEventListener("pageshow", () => {
+            document.body.classList.remove("page-exit");
+            document.body.classList.add("page-ready");
+        });
+
+        // Fade out before navigating between index.html and reports.html
+        document.querySelectorAll('a[href="./index.html"], a[href="./reports.html"]').forEach((link) => {
+            link.addEventListener("click", (e) => {
+                const href = link.getAttribute("href");
+                if (!href) return;
+
+                e.preventDefault();
+                document.body.classList.add("page-exit");
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 280);
+            });
+        });
+    </script>
+
+	<div id="update-bar" style="display:none;position:fixed;bottom:16px;right:16px;z-index:99999;background:#140606;border:1px solid #bc0000;color:#fff;padding:12px 16px;font-family:Oswald,sans-serif;gap:12px;align-items:center;">
+  <span>Site updated — refresh to see the new version.</span>
+  <button type="button" onclick="location.reload()" style="background:#bc0000;color:#fff;border:0;padding:8px 12px;cursor:pointer;font-weight:700;">Refresh</button>
+</div>
+<script>
+  let startVer = null;
+  async function checkVer() {
+    try {
+      const r = await fetch("./version.json?v=" + Date.now(), { cache: "no-store" });
+      const d = await r.json();
+      if (!startVer) startVer = d.version;
+      else if (d.version !== startVer) document.getElementById("update-bar").style.display = "flex";
+    } catch (e) {}
+  }
+  checkVer();
+  setInterval(checkVer, 45000);
+</script>
+</body>
+</html>

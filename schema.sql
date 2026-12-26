@@ -1,0 +1,12 @@
+﻿CREATE TABLE IF NOT EXISTS bug_reports (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+title TEXT NOT NULL,
+category TEXT NOT NULL,
+severity TEXT NOT NULL,
+platform TEXT NOT NULL,
+description TEXT NOT NULL,
+steps TEXT,
+contact_email TEXT,
+status TEXT DEFAULT 'Open',
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

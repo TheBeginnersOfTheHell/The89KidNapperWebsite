@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Creators | The 89 Kidnapper</title>
+    <link rel="icon" type="image/png" href="The_89_Kid_Napper.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Oswald:wght@300;700&display=swap" rel="stylesheet" />
+    <style>
+        /* Lightweight cross-page View Transition */
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: 0.22s ease-out both vt-out;
+        }
+        ::view-transition-new(root) {
+            animation: 0.28s ease-out both vt-in;
+        }
+        @keyframes vt-out {
+            to { opacity: 0; }
+        }
+        @keyframes vt-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        :root {
+            --accent: #bc0000;
+            --accent-bright: #ff1e1e;
+            --bg-dark: #050505;
+            --glass: rgba(14, 14, 14, 0.94);
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: clamp(78px, 12vw, 96px) clamp(12px, 3vw, 24px) clamp(40px, 6vw, 60px);
+            background: var(--bg-dark);
+            background-image: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.96)), url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            color: #e5e5e5;
+            font-family: "Oswald", sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 60px;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px clamp(16px, 4vw, 32px);
+            background: rgba(8, 8, 8, 0.96);
+            border-bottom: 1px solid rgba(188,0,0,0.35);
+            z-index: 100;
+            animation: nav-drop 0.35s ease-out both;
+        }
+
+        @keyframes nav-drop {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        nav a {
+            position: relative;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            font-size: clamp(0.85rem, 2.2vw, 1rem);
+            font-weight: 700;
+            padding: 6px 4px;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-bright);
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--accent-bright);
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid rgba(188, 0, 0, 0.25);
+            border-left: 4px solid var(--accent);
+            padding: clamp(20px, 4vw, 40px);
+            animation: panel-reveal 0.4s ease-out both, border-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes panel-reveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes border-pulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(188, 0, 0, 0.14); }
+            50% { box-shadow: 0 0 28px rgba(188, 0, 0, 0.28); }
+        }
+
+        h1 {
+            font-family: "Nosifer", cursive;
+            color: var(--accent);
+            font-size: clamp(1.4rem, 5vw, 2.8rem);
+            line-height: 1.25;
+            margin: 0 0 8px;
+            word-break: break-word;
+            animation: title-flicker 7s infinite;
+        }
+
+        @keyframes title-flicker {
+            0%, 93%, 95%, 100% { opacity: 1; }
+            94% { opacity: 0.72; }
+        }
+
+        .sub {
+            color: #aaa;
+            font-size: clamp(0.82rem, 2.2vw, 1rem);
+            letter-spacing: clamp(1.2px, 0.5vw, 3px);
+            text-transform: uppercase;
+            margin: 0 0 clamp(20px, 4vw, 30px);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: clamp(12px, 2.2vw, 20px);
+        }
+
+        .team-member {
+            position: relative;
+            overflow: hidden;
+            background: #0d0d0d;
+            border: 1px solid #262626;
+            border-top: 3px solid var(--accent);
+            padding: clamp(16px, 3vw, 24px) clamp(14px, 2.5vw, 20px);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: card-enter 0.4s ease-out forwards;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            will-change: transform;
+        }
+
+        .team-member::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 30, 30, 0.14), transparent);
+            transform: skewX(-22deg);
+            transition: transform 0.45s ease;
+            pointer-events: none;
+        }
+
+        .team-member:hover::before {
+            transform: translateX(320%) skewX(-22deg);
+        }
+
+        .team-member:nth-child(1) { animation-delay: 0.05s; }
+        .team-member:nth-child(2) { animation-delay: 0.10s; }
+        .team-member:nth-child(3) { animation-delay: 0.15s; }
+        .team-member:nth-child(4) { animation-delay: 0.20s; }
+        .team-member:nth-child(5) { animation-delay: 0.25s; }
+        .team-member:nth-child(6) { animation-delay: 0.30s; }
+        .team-member:nth-child(7) { animation-delay: 0.35s; }
+        .team-member:nth-child(8) { animation-delay: 0.40s; }
+
+        @keyframes card-enter {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (hover: hover) {
+            .team-member:hover {
+                transform: translateY(-5px);
+                border-color: var(--accent-bright);
+                background: #180909;
+            }
+            .team-member:hover p {
+                color: var(--accent-bright);
+            }
+            .back:hover {
+                border-color: var(--accent-bright);
+                color: var(--accent-bright);
+                transform: translateX(-4px);
+            }
+        }
+
+        .team-member h3 {
+            margin: 0 0 8px;
+            font-size: clamp(1.08rem, 2.6vw, 1.3rem);
+            color: #fff;
+            letter-spacing: 1.2px;
+        }
+
+        .team-member p {
+            margin: 0;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: clamp(0.82rem, 2vw, 0.92rem);
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: clamp(22px, 4vw, 30px);
+            padding: 12px 24px;
+            min-height: 44px;
+            background: #141414;
+            border: 1px solid #444;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+            font-weight: 700;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Tablets */
+        @media (max-width: 900px) {
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Phones */
+        @media (max-width: 560px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .wrap {
+                border-left-width: 3px;
+            }
+            .back {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Large desktops */
+        @media (min-width: 1200px) {
+            .team-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            .team-member { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./team.html" class="active">Creators</a>
+        <a href="./reports.html">Report Bug</a>
+    </nav>
+
+    <div class="wrap">
+        <h1>THE CREATORS</h1>
+        <p class="sub">The Beginners Of The Hell — Full Team</p>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <h3>Ali Elkhamisy</h3>
+                <p>Lead Developer, Founder &amp; CEO</p>
+            </div>
+            <div class="team-member">
+                <h3>Ali Balat</h3>
+                <p>Team Member &amp; Co-Founder</p>
+            </div>
+            <div class="team-member">
+                <h3>Yousef Donia</h3>
+                <p>Team Member</p>
+            </div>
+            <div class="team-member">
+                <h3>Abdelrahman Swedy</h3>
+                <p>Team Member</p>
+            </div>
+            <div class="team-member">
+                <h3>Ali Younes</h3>
+                <p>Team Member</p>
+            </div>
+            <div class="team-member">
+                <h3>Yasin Abotouk</h3>
+                <p>Game Developer</p>
+            </div>
+            <div class="team-member">
+                <h3>Malek Elhorany</h3>
+                <p>Team Member</p>
+            </div>
+            <div class="team-member">
+                <h3>Omar Alnashar</h3>
+                <p>Team Member</p>
+            </div>
+            <div class="team-member">
+                <h3>Mohamed Yousef</h3>
+                <p>Team Member</p>
+            </div>
+        </div>
+
+        <a href="./index.html" class="back">&larr; Back to Home</a>
+    </div>
+
+	<div id="update-bar" style="display:none;position:fixed;bottom:16px;right:16px;z-index:99999;background:#140606;border:1px solid #bc0000;color:#fff;padding:12px 16px;font-family:Oswald,sans-serif;gap:12px;align-items:center;">
+  <span>Site updated — refresh to see the new version.</span>
+  <button type="button" onclick="location.reload()" style="background:#bc0000;color:#fff;border:0;padding:8px 12px;cursor:pointer;font-weight:700;">Refresh</button>
+</div>
+<script>
+  let startVer = null;
+  async function checkVer() {
+    try {
+      const r = await fetch("./version.json?v=" + Date.now(), { cache: "no-store" });
+      const d = await r.json();
+      if (!startVer) startVer = d.version;
+      else if (d.version !== startVer) document.getElementById("update-bar").style.display = "flex";
+    } catch (e) {}
+  }
+  checkVer();
+  setInterval(checkVer, 45000);
+</script>
+</body>
+</html>
