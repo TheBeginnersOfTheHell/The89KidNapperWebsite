@@ -11,6 +11,41 @@ export default {
     const url = new URL(request.url);
     const db = env.DB || env.bug_reports_db;
 
+    // --- Wishlist: Save email to D1 ---
+    if (url.pathname === "/api/subscribe" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const email = String(body.email || "").trim().toLowerCase();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return Response.json({ error: "Enter a valid email address." }, { status: 400 });
+      }
+
+      try {
+        await db.prepare("INSERT INTO subscribers (email) VALUES (?)")
+          .bind(email)
+          .run();
+        return Response.json({ ok: true, message: "You're on the list!" }, { status: 201 });
+      } catch (e) {
+        if (String(e).includes("UNIQUE")) {
+          return Response.json({ ok: true, message: "You're already subscribed." });
+        }
+        return Response.json({ error: "Database error." }, { status: 500 });
+      }
+    }
+
+    // --- Admin: View all subscribers ---
+    if (url.pathname === "/api/subscribers" && request.method === "GET") {
+      if (!isAuthorized(request, env)) {
+        return Response.json({ error: "Unauthorized" }, { status: 401 });
+      }
+
+      const { results } = await db.prepare(
+        "SELECT id, email, created_at FROM subscribers ORDER BY created_at DESC, id DESC"
+      ).all();
+      return Response.json(results);
+    }
+
+    // --- Bug Reports: Submit ---
     if (url.pathname === "/api/reports" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -43,6 +78,7 @@ export default {
       }
     }
 
+    // --- Admin: List bug reports ---
     if (url.pathname === "/api/reports" && request.method === "GET") {
       if (!isAuthorized(request, env)) {
         return Response.json({ error: "Unauthorized" }, { status: 401 });
@@ -74,6 +110,7 @@ export default {
       return Response.json(results);
     }
 
+    // --- Admin: Update or delete bug report ---
     const idMatch = url.pathname.match(/^\/api\/reports\/(\d+)$/);
     if (idMatch) {
       if (!isAuthorized(request, env)) {

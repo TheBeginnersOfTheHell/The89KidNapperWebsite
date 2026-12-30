@@ -1014,26 +1014,27 @@ html {
             </div>
         </div>
 
-        <div id="wishlist" class="section">
-            <h2>Epic Games Store Launch</h2>
+<div id="wishlist" class="section">
+            <h2>Epic Games Launch Alerts</h2>
             <p style="text-align: center">
                 Join the investigation. Enter your email to receive a classified
                 alert the moment our official Epic Games page goes live.
             </p>
             <form
+                id="wishlist-form"
                 class="email-form"
-                action="https://formspree.io/f/mwvrdkob"
-                method="POST"
                 style="text-align: center"
             >
                 <input
                     type="email"
+                    id="wishlist-email"
                     name="email"
                     placeholder="Enter your email address"
                     required
                 />
                 <br />
-                <button type="submit" class="btn">Notify Me</button>
+                <button type="submit" id="wishlist-btn" class="btn">Notify Me</button>
+                <p id="wishlist-msg" style="margin-top: 12px; font-size: 1rem;"></p>
             </form>
         </div>
 
@@ -1332,5 +1333,39 @@ document.querySelectorAll('a[href="./index.html"], a[href="./reports.html"]').fo
   checkVer();
   setInterval(checkVer, 45000);
 </script>
+
+<script>
+document.getElementById("wishlist-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("wishlist-btn");
+    const msg = document.getElementById("wishlist-msg");
+    const email = document.getElementById("wishlist-email").value.trim();
+
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    msg.textContent = "";
+
+    try {
+        const res = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to subscribe.");
+
+        msg.style.color = "#22c55e";
+        msg.textContent = data.message || "You're on the list!";
+        e.target.reset();
+    } catch (err) {
+        msg.style.color = "#ef4444";
+        msg.textContent = err.message || "Something went wrong.";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Notify Me";
+    }
+});
+</script>
+
     </body>
 </html>
