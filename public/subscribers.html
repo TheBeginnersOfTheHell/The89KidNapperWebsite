@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscribers | The 89 Kidnapper</title>
+    <link rel="icon" type="image/png" href="The_89_Kid_Napper.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --accent: #b30000;
+            --bg: #0b0b0b;
+            --card: #141414;
+            --border: #2a2a2a;
+            --text: #eaeaea;
+            --muted: #8a8a8a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 32px 20px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Oswald", sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+            font-family: "Oswald", sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn:hover { background: #8f0000; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 24px;
+        }
+
+        #login-box {
+            max-width: 420px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        #login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 16px 0;
+            background: #0f0f0f;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: "Oswald", sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #login-box input:focus { border-color: var(--accent); }
+
+        .error {
+            color: #ef4444;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .count {
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .count strong { color: var(--text); }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+        }
+
+        td { font-weight: 300; letter-spacing: 0.5px; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>Wishlist Subscribers</h1>
+            <div class="nav-actions">
+                <a href="./admin.html" class="btn btn-outline">Bug Reports</a>
+                <a href="./index.html" class="btn btn-outline">Main Site</a>
+                <button id="logout-btn" class="btn btn-outline hidden">Lock</button>
+            </div>
+        </div>
+
+        <div id="login-box" class="card">
+            <h2 style="margin-top:0; letter-spacing:2px; text-transform:uppercase;">Admin Access</h2>
+            <p style="color:var(--muted); margin:0;">Enter the same admin token used for Bug Reports.</p>
+            <form id="login-form">
+                <input type="password" id="token-input" placeholder="Admin token" required />
+                <button type="submit" class="btn" style="width:100%;">Unlock</button>
+            </form>
+            <p id="login-error" class="error"></p>
+        </div>
+
+        <div id="dashboard" class="card hidden">
+            <div class="meta-row">
+                <span class="count">Total Subscribers: <strong id="sub-count">0</strong></span>
+                <div class="nav-actions">
+                    <button id="refresh-btn" class="btn btn-outline">Refresh</button>
+                    <button id="csv-btn" class="btn">Download CSV</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Email</th>
+                            <th>Date Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sub-tbody">
+                        <tr><td colspan="3" style="color:var(--muted);">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOKEN_KEY = "ADMIN_TOKEN";
+        let subscribers = [];
+
+        const loginBox = document.getElementById("login-box");
+        const dashboard = document.getElementById("dashboard");
+        const logoutBtn = document.getElementById("logout-btn");
+        const loginError = document.getElementById("login-error");
+        const tbody = document.getElementById("sub-tbody");
+        const countEl = document.getElementById("sub-count");
+
+        function getToken() {
+            return sessionStorage.getItem(TOKEN_KEY) || "";
+        }
+
+        async function loadSubscribers(token) {
+            loginError.textContent = "";
+            tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">Loading...</td></tr>';
+
+            try {
+                const res = await fetch("/api/subscribers", {
+                    headers: { Authorization: `Bearer ${token}` },
+                    cache: "no-store"
+                });
+
+                if (res.status === 401) {
+                    sessionStorage.removeItem(TOKEN_KEY);
+                    loginBox.classList.remove("hidden");
+                    dashboard.classList.add("hidden");
+                    logoutBtn.classList.add("hidden");
+                    loginError.textContent = "Invalid token.";
+                    return;
+                }
+
+                if (!res.ok) throw new Error(`Server returned ${res.status}`);
+
+                subscribers = await res.json();
+                sessionStorage.setItem(TOKEN_KEY, token);
+
+                loginBox.classList.add("hidden");
+                dashboard.classList.remove("hidden");
+                logoutBtn.classList.remove("hidden");
+
+                countEl.textContent = subscribers.length;
+
+                if (subscribers.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No subscribers yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = subscribers.map((s) => `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.email.replace(/</g, "&lt;")}</td>
+                        <td>${s.created_at || "-"}</td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                loginError.textContent = err.message || "Failed to load subscribers.";
+            }
+        }
+
+        document.getElementById("login-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const token = document.getElementById("token-input").value.trim();
+            if (token) loadSubscribers(token);
+        });
+
+        document.getElementById("refresh-btn").addEventListener("click", () => {
+            const token = getToken();
+            if (token) loadSubscribers(token);
+        });
+
+        logoutBtn.addEventListener("click", () => {
+            sessionStorage.removeItem(TOKEN_KEY);
+            document.getElementById("token-input").value = "";
+            loginBox.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+            logoutBtn.classList.add("hidden");
+        });
+
+        document.getElementById("csv-btn").addEventListener("click", () => {
+            if (!subscribers.length) return;
+            const rows = [
+                ["id", "email", "created_at"],
+                ...subscribers.map((s) => [s.id, s.email, s.created_at || ""])
+            ];
+            const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "subscribers.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        const saved = getToken();
+        if (saved) loadSubscribers(saved);
+    </script>
+</body>
+</html>
